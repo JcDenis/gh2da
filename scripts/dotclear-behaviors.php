@@ -53,9 +53,10 @@ function dotclearBehaviors(string $root): array
                 if (!str_contains($line, 'callBehavior(')) {
                     continue;
                 }
-                // Behavior name: first string literal after callBehavior( (same or next lines)
-                $chunk = implode(' ', array_slice($lines, $i, 4));
-                if (!preg_match("/callBehavior\(\s*'([A-Za-z0-9_]+)'/", $chunk, $m)) {
+                // Behavior name: first string literal after callBehavior( (same or next lines),
+                // or after callBehavior(...) given as a callable with its arguments (ex: new Capture(callBehavior(...), ['name', ...]))
+                $chunk = implode(' ', array_slice($lines, $i, 6));
+                if (!preg_match("/callBehavior\((?:\s*|\.\.\.\)\s*,\s*\[?\s*)'([A-Za-z0-9_]+)'/", $chunk, $m)) {
                     continue;
                 }
                 $name = $m[1];

@@ -26,9 +26,9 @@ permissions:
   contents: write
 
 env:
-  # First Dotclear version of the rules: 2.36, for the analysis of older contributions by daRepo
+  # First Dotclear version of the rules: 2.32, for the analysis of older contributions by daRepo
   # (DotclearWatch only gets the rules newer than the version of its blog)
-  FROM_VERSION: '2.36'
+  FROM_VERSION: '2.32'
 
 concurrency:
   group: dotclear-rules
