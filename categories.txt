@@ -44,6 +44,7 @@ mail2log echange
 moreCSS structure design
 myBlogNumbers referencement
 myUrlHandlers referencement
+newsletter newsletter echange
 noodles structure design
 Oauth2Connect echange
 Orphelins administration securite

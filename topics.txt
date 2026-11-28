@@ -41,6 +41,7 @@ mail2log mail developpement
 moreCSS presentation
 myBlogNumbers statistique widget
 myUrlHandlers referencement navigation
+newsletter newsletter mail notification ia
 noodles presentation interaction
 Oauth2Connect interaction
 Orphelins administration lien
