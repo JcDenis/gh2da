@@ -75,6 +75,8 @@ Reusable workflow `.github/workflows/dotclear-module.yml` does for each Dotclear
 
 * **checks** on push, pull request and weekly (monday) : PHP lint and PHPStan (level max with deprecation rules)
   against the latest release of the Dotclear version required in `_define.php` (Dotclear master if not yet released).
+  Rector (`scripts/rector.php`: same prepared sets as the Dotclear core, PHP level from `php_min` of the Dotclear version used)
+  then shows its suggestions as a warning and in the run summary: informative, it never fails the checks.
   Required plugins and plugins used in code are taken from same owner repositories, then from franck-paul ones.
 * **tests** after checks : a Dotclear site is started with the [docker-dotclear](https://github.com/JcDenis/docker-dotclear) image
   (`latest`, or `dev` when the module or one of its dependencies needs a not yet released Dotclear), the module and its dependencies are installed,
@@ -99,13 +101,14 @@ Reusable workflow `.github/workflows/dotclear-module.yml` does for each Dotclear
 * **Telegram messages** : release published or failed, release preparation failed, branches deleted.
 
 **Local test in one command**, without Docker: `scripts/dotclear-local.php` runs the same checks and tests from a module directory
-(PHP lint, PHPStan, fresh Dotclear on SQLite served by the PHP built-in server, pages browsed with `dotclear-test.php`,
+(PHP lint, PHPStan, Rector suggestions, fresh Dotclear on SQLite served by the PHP built-in server, pages browsed with `dotclear-test.php`,
 module enabled, PHP errors of server log). It only needs PHP (with curl, pdo_sqlite, mbstring, intl) and git,
-everything else (Dotclear, dependencies, PHPStan) comes from GitHub and is cached in `~/.cache/gh2da` (or `$GH2DA_CACHE`).
+everything else (Dotclear, dependencies, PHPStan, Rector) comes from GitHub and is cached in `~/.cache/gh2da` (or `$GH2DA_CACHE`).
 
     cd myModule && php ../gh2da/scripts/dotclear-local.php
     php gh2da/scripts/dotclear-local.php myModule --ref=master      # all steps on Dotclear master
     php gh2da/scripts/dotclear-local.php myModule --skip=phpstan --serve --port=8080   # then keep the site running
+    php gh2da/scripts/dotclear-local.php myModule --skip=pages --fix=src/Backend.php   # apply Rector suggestions to some files
 
 Like CI, PHPStan runs on the Dotclear version required in `_define.php` and pages on the latest stable release
 (master if required). Admin login: `admin` / `Dotclear-Local-2026`. Options: `php scripts/dotclear-local.php --help`.

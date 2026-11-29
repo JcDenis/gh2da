@@ -35,6 +35,9 @@ The `CLAUDE.md` of a module takes precedence over this file for that module.
   and the new API of this version is used (a module published for Dotclear 2.40 uses the 2.40 methods).
   The module is checked and tested against this version.
 * PHPStan level max with deprecation rules, against the required Dotclear version. No `@phpstan-ignore`, no baseline.
+* Rector: gh2da `scripts/rector.php` (same sets as the Dotclear core, PHP level of the required Dotclear version)
+  runs as an informative check. Code written or changed in a module follows its suggestions: apply them to the changed files only,
+  in a separate `[refactor]` commit (`dotclear-local.php --fix=<files>`), and do not rewrite a whole module unasked.
 * Form components do not escape values: use `Html::escapeHTML()`.
 * SQLite returns native int and float: read records with `MetaRecord` helpers (`intField()`…),
   and remember that `strField()` returns `''` for a number.
@@ -89,7 +92,7 @@ The `CLAUDE.md` of a module takes precedence over this file for that module.
   remove that `@` locally while debugging public pages.
 * Before asking the author to test, run the module workflow checks and tests locally in one command:
   `php gh2da/scripts/dotclear-local.php <module directory>` (see gh2da README). It needs only PHP and git.
-  Add `--serve` to keep the test site running for manual checks or screenshots.
+  Add `--serve` to keep the test site running for manual checks or screenshots, `--fix=<files>` to apply Rector suggestions.
 * Local test site by hand: Dotclear on SQLite with `php -S`, modules symlinked in `plugins/`.
   * Run it with `PHP_CLI_SERVER_WORKERS=4`: some pages call the site itself.
   * `Http::head()` sends an invalid header with the `cli-server` SAPI, which empties JSON responses:
