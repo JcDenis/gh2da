@@ -5,7 +5,8 @@
 #
 # - check:   PHP lint and PHPStan (level max with deprecation rules),
 #            against the latest release of the Dotclear version required
-#            by the module (or Dotclear master if not yet released)
+#            by the module (or Dotclear master if not yet released),
+#            and Rector suggestions (informative, never fails)
 # - test:    install Dotclear with docker-dotclear image (latest, or dev
 #            when the module needs Dotclear master), enable the module,
 #            browse admin and public pages and check PHP errors in logs
@@ -240,6 +241,38 @@ jobs:
             . '    - message: \'#Call to an undefined method Dotclear\\\\Helper\\\\Html\\\\XmlTag::#\'' . "\n";
           file_put_contents('phpstan.neon', $neon);
           echo $neon;
+
+      - name: Checkout Rector configuration
+        uses: actions/checkout@v7
+        with:
+          repository: JcDenis/gh2da
+          ref: master
+          path: gh2da
+          sparse-checkout: scripts
+
+      - name: Run Rector (informative)
+        shell: bash
+        run: |
+          # Suggestions only: never fails the checks (gh2da scripts/rector.php, same sets as Dotclear core)
+          mkdir -p tools-rector
+          if ! composer --working-dir=tools-rector --quiet --no-interaction require rector/rector; then
+            echo "::warning title=Rector::Rector not available"
+            exit 0
+          fi
+          export DC_RECTOR_MODULE="$PWD/module" DC_RECTOR_DOTCLEAR="$PWD/dotclear" DC_RECTOR_CACHE="$RUNNER_TEMP/rector"
+          export DC_RECTOR_DEPS="$(find "$PWD/deps" -mindepth 1 -maxdepth 1 -type d 2> /dev/null | paste -sd ':' -)"
+          if php -d memory_limit=2G tools-rector/vendor/bin/rector process --dry-run --no-progress-bar --config gh2da/scripts/rector.php > rector.log 2>&1; then
+            echo "Rector: no suggestion"
+          else
+            cat rector.log
+            files=$(grep -cE '^[0-9]+\) ' rector.log || true)
+            echo "::warning title=Rector::Rector suggests changes in ${files:-some} file(s) (informative, see the log of this step)"
+            {
+              echo "### Rector (informative)"
+              echo
+              echo "Rector suggests changes in ${files:-some} file(s). Apply them with \`dotclear-local.php --fix\` (see gh2da README)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Run PHPStan
         shell: bash

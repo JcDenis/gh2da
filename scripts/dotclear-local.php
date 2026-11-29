@@ -6,6 +6,7 @@
  * Same checks as the reusable workflow dotclear-module.yml (jobs check and test):
  * - PHP lint of module files
  * - PHPStan (level max with deprecation rules) against the Dotclear version required by the module
+ * - Rector suggestions (informative, never fails), gh2da scripts/rector.php (same sets as Dotclear core)
  * - fresh Dotclear install (SQLite) with the module and its dependencies,
  *   served by the PHP built-in web server, then admin and public pages browsed
  *   with dotclear-test.php, module enabled check, PHP errors from server log
@@ -17,16 +18,18 @@
  *   --ref=<ref>       Dotclear tag or branch for all steps (ex: 2.40.1, master)
  *                     default: like CI, PHPStan on the latest release of the version required
  *                     in _define.php, pages on the latest stable release (master if required)
- *   --skip=<steps>    comma separated steps to skip: lint, phpstan, pages
+ *   --skip=<steps>    comma separated steps to skip: lint, phpstan, rector, pages
+ *   --fix[=<files>]   apply Rector changes instead of only showing them: to the whole module,
+ *                     or only to the given files (comma separated, relative to module directory)
  *   --serve           keep the web server running after tests (Ctrl+C to stop)
  *   --port=<port>     web server port (default 8080)
  *   --id=<id>         module ID (default: repository name of git remote origin, else directory name)
- *   --no-update       do not fetch Dotclear master, dependencies and PHPStan again
+ *   --no-update       do not fetch Dotclear master, dependencies, PHPStan and Rector again
  *
  * Requirements: PHP CLI (version required by Dotclear) with curl, pdo_sqlite, mbstring, intl; git.
- * Network access to github.com only (Dotclear, dependencies and PHPStan are taken from GitHub).
+ * Network access to github.com only (Dotclear, dependencies, PHPStan and Rector are taken from GitHub).
  *
- * Cache (Dotclear clones, dependencies, PHPStan, test instances): $GH2DA_CACHE or ~/.cache/gh2da
+ * Cache (Dotclear clones, dependencies, PHPStan, Rector, test instances): $GH2DA_CACHE or ~/.cache/gh2da
  * Test instance of a module: <cache>/instances/<module>/ (app, plugins, var, cache, php.log, pages)
  * Admin login: admin / Dotclear-Local-2026
  *
@@ -247,6 +250,7 @@ if ($options['ref'] === '') {
 $pagesref = $options['ref'] ?: ($dcref === 'master' ? 'master' : $release(''));
 
 $results = [];
+$notes   = [];
 $failed  = false;
 $step    = function (string $name, bool $ok) use (&$results, &$failed): void {
     $results[$name] = $ok;
@@ -266,29 +270,30 @@ if (!in_array('lint', $skip, true)) {
     $step('lint', $errors === 0);
 }
 
+// Tools (PHPStan, its deprecation rules, Rector): latest releases from GitHub (no composer needed)
+$tools  = $cache . '/tools';
+$latest = function (string $repo) use ($git, $tools, $update, $run): string {
+    $dir = $tools . '/' . basename($repo);
+    if (is_dir($dir) && (!$update || filemtime($dir) > time() - 7 * 86400)) {
+        return $dir;
+    }
+    $tags = array_map(fn ($l) => preg_replace('#.*refs/tags/#', '', $l), explode("\n", trim((string) shell_exec('git ls-remote --tags --refs https://github.com/' . $repo . '.git 2>/dev/null'))));
+    $tags = array_values(array_filter($tags, fn ($t) => (bool) preg_match('/^\d+\.\d+\.\d+$/', (string) $t)));
+    usort($tags, 'version_compare');
+    $tag = end($tags);
+    if ($tag !== false) {
+        echo "Getting $repo $tag\n";
+        $run('rm -rf ' . escapeshellarg($dir) . ' && ' . $git . ' clone -q --depth 1 --branch ' . escapeshellarg($tag) . ' https://github.com/' . $repo . '.git ' . escapeshellarg($dir));
+    }
+
+    return $dir;
+};
+@mkdir($tools, 0o777, true);
+
 // 2. PHPStan
 if (!in_array('phpstan', $skip, true)) {
     $title("PHPStan (Dotclear $dcref)");
-    $dc    = $dotclear($dcref);
-    // PHPStan and its deprecation rules: latest releases from GitHub (phar, no composer needed)
-    $tools  = $cache . '/tools';
-    $latest = function (string $repo) use ($git, $tools, $update, $run): string {
-        $dir = $tools . '/' . basename($repo);
-        if (is_dir($dir) && (!$update || filemtime($dir) > time() - 7 * 86400)) {
-            return $dir;
-        }
-        $tags = array_map(fn ($l) => preg_replace('#.*refs/tags/#', '', $l), explode("\n", trim((string) shell_exec('git ls-remote --tags --refs https://github.com/' . $repo . '.git 2>/dev/null'))));
-        $tags = array_values(array_filter($tags, fn ($t) => (bool) preg_match('/^\d+\.\d+\.\d+$/', (string) $t)));
-        usort($tags, 'version_compare');
-        $tag = end($tags);
-        if ($tag !== false) {
-            echo "Getting $repo $tag\n";
-            $run('rm -rf ' . escapeshellarg($dir) . ' && ' . $git . ' clone -q --depth 1 --branch ' . escapeshellarg($tag) . ' https://github.com/' . $repo . '.git ' . escapeshellarg($dir));
-        }
-
-        return $dir;
-    };
-    @mkdir($tools, 0o777, true);
+    $dc      = $dotclear($dcref);
     $phpstan = $latest('phpstan/phpstan') . '/phpstan.phar';
     $rules   = $latest('phpstan/phpstan-deprecation-rules');
     if (!is_file($phpstan) || !is_file($rules . '/rules.neon')) {
@@ -361,7 +366,44 @@ spl_autoload_register(function (string $class): void {
     }
 }
 
-// 3. Pages
+// 3. Rector (informative: suggestions never fail the run)
+$fix = $options['fix'] ?? (isset($flags['fix']) ? '*' : '');
+if (!in_array('rector', $skip, true) || $fix !== '') {
+    $title("Rector (Dotclear $dcref)" . ($fix !== '' ? ', apply changes' : ', suggestions'));
+    $rector = $latest('rectorphp/rector') . '/bin/rector';
+    if (!is_file($rector)) {
+        echo "Rector not available (github.com needed)\n";
+        $notes['rector'] = 'not available';
+    } else {
+        $files = [];
+        if ($fix !== '' && $fix !== '*') {
+            foreach (array_filter(array_map('trim', explode(',', $fix))) as $file) {
+                $path = $module . '/' . ltrim($file, '/');
+                if (!file_exists($path)) {
+                    $fail("--fix: no file $file in module");
+                }
+                $files[] = escapeshellarg($path);
+            }
+        }
+        $env = [
+            'DC_RECTOR_MODULE'   => $module,
+            'DC_RECTOR_DOTCLEAR' => $dotclear($dcref),
+            'DC_RECTOR_DEPS'     => implode(PATH_SEPARATOR, array_values($depdirs)),
+            'DC_RECTOR_CACHE'    => $cache . '/rector-tmp/' . $id,
+        ];
+        $code = $run(PHP_BINARY . ' -d memory_limit=2G ' . escapeshellarg($rector) . ' process --no-progress-bar'
+            . ($fix === '' ? ' --dry-run' : '')
+            . ' --config ' . escapeshellarg($scripts . '/rector.php')
+            . ($files !== [] ? ' ' . implode(' ', $files) : ''), $env);
+        if ($fix !== '') {
+            $notes['rector'] = $code === 0 ? 'changes applied (review them with git diff)' : 'error, see above';
+        } else {
+            $notes['rector'] = $code === 0 ? 'no suggestion' : 'suggestions above (apply with --fix or --fix=<files>)';
+        }
+    }
+}
+
+// 4. Pages
 if (!in_array('pages', $skip, true) && $disabled) {
     echo "\nModule has a _disabled file, pages are not tested\n";
 } elseif (!in_array('pages', $skip, true) || $serve) {
@@ -561,7 +603,10 @@ $title('Summary');
 foreach ($results as $name => $ok) {
     echo ($ok ? "\033[32mOK  \033[0m" : "\033[31mFAIL\033[0m") . " $name\n";
 }
-if ($results === []) {
+foreach ($notes as $name => $note) {
+    echo "\033[33mINFO\033[0m $name: $note\n";
+}
+if ($results === [] && $notes === []) {
     echo "Nothing tested\n";
 }
 
