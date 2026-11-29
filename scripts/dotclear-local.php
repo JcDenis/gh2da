@@ -370,8 +370,9 @@ spl_autoload_register(function (string $class): void {
 $fix = $options['fix'] ?? (isset($flags['fix']) ? '*' : '');
 if (!in_array('rector', $skip, true) || $fix !== '') {
     $title("Rector (Dotclear $dcref)" . ($fix !== '' ? ', apply changes' : ', suggestions'));
-    $rector = $latest('rectorphp/rector') . '/bin/rector';
-    if (!is_file($rector)) {
+    $rector  = $latest('rectorphp/rector') . '/bin/rector';
+    $phpstan = $latest('phpstan/phpstan') . '/bootstrap.php';
+    if (!is_file($rector) || !is_file($phpstan)) {
         echo "Rector not available (github.com needed)\n";
         $notes['rector'] = 'not available';
     } else {
@@ -385,7 +386,13 @@ if (!in_array('rector', $skip, true) || $fix !== '') {
                 $files[] = escapeshellarg($path);
             }
         }
+        // Rector needs PHPStan, installed by composer in CI: load the PHPStan of the cache,
+        // with an ini file so that Rector parallel workers load it too
+        $ini = $cache . '/rector-ini';
+        @mkdir($ini, 0o777, true);
+        file_put_contents($ini . '/zz-gh2da-phpstan.ini', 'auto_prepend_file=' . $phpstan . "\n");
         $env = [
+            'PHP_INI_SCAN_DIR'   => (PHP_CONFIG_FILE_SCAN_DIR !== '' ? PHP_CONFIG_FILE_SCAN_DIR . PATH_SEPARATOR : '') . $ini,
             'DC_RECTOR_MODULE'   => $module,
             'DC_RECTOR_DOTCLEAR' => $dotclear($dcref),
             'DC_RECTOR_DEPS'     => implode(PATH_SEPARATOR, array_values($depdirs)),
