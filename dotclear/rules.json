@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.1",
         "next": "2.41-dev",
-        "commit": "ed6984910",
+        "commit": "76b88666a",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -4053,6 +4053,16 @@
             "note": "Parameters changed, check calls and overrides: (?Http $http = null) → (protected ?Http $http = new Http())"
         },
         {
+            "id": "method:Dotclear\\Helper\\Otp::compareTimeCode",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Otp::compareTimeCode",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "verifyCode()",
+            "note": "Deprecated: since 2.41, use verifyCode() instead",
+            "unique": true
+        },
+        {
             "id": "method:Dotclear\\Helper\\QRCode::allocate_color",
             "type": "method",
             "symbol": "Dotclear\\Helper\\QRCode::allocate_color",
@@ -5230,31 +5240,41 @@
             "note": "Parameters changed, check calls and overrides: (&$percent) → (int &$percent)"
         },
         {
+            "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportWp::imForm",
+            "type": "method",
+            "symbol": "Dotclear\\Plugin\\importExport\\ModuleImportWp::imForm",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (int $step, string $legend, ?string $submit_value = null) → (int $step, string $legend, ?string $submit_value = null, bool $upload = false)"
+        },
+        {
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportWp::importComments",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\importExport\\ModuleImportWp::importComments",
-            "since": "2.37",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: (string $post_id, int $new_post_id, $db) → (int $post_id, int $new_post_id)"
+            "note": "Parameters changed, check calls and overrides: (int $post_id, int $new_post_id) → (array $comments, int $new_post_id)"
         },
         {
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportWp::importPings",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\importExport\\ModuleImportWp::importPings",
-            "since": "2.37",
-            "level": "notice",
+            "since": "2.41",
+            "level": "alert",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: (string $post_id, int $new_post_id, $db) → (int $post_id, int $new_post_id)"
+            "note": "More required parameters: (array $pings, int $new_post_id, string $post_dt)",
+            "unique": false
         },
         {
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportWp::importPost",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\importExport\\ModuleImportWp::importPost",
-            "since": "2.37",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($rs, $db) → (Record $rs)"
+            "note": "Parameters changed, check calls and overrides: (Record $rs) → (array $post)"
         },
         {
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportWp::importPosts",
@@ -5269,10 +5289,11 @@
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportWp::importTags",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\importExport\\ModuleImportWp::importTags",
-            "since": "2.37",
-            "level": "notice",
+            "since": "2.41",
+            "level": "alert",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: (string $post_id, int $new_post_id, $db) → (int $post_id, int $new_post_id)"
+            "note": "Method removed",
+            "unique": true
         },
         {
             "id": "method:Dotclear\\Plugin\\maintenance\\Maintenance::addTask",
