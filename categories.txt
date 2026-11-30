@@ -28,6 +28,8 @@ Documentation structure design
 DotclearWatch referencement
 emailNotification echange
 emailOptionnel echange
+emptyPlugin -
+emptyTheme -
 enhancePostContent contenu edition
 entryPhotoExifWidget contenu edition
 eventHandler contenu edition
@@ -59,6 +61,7 @@ postWidgetText contenu edition
 Proofreading contenu edition
 rateIt echange
 ReadingTracking echange
+Remplacer administration securite
 RestrictedReading echange
 saba structure design
 shortArchives structure design
