@@ -25,6 +25,8 @@ Documentation presentation navigation
 DotclearWatch statistique administration
 emailNotification notification mail
 emailOptionnel interaction
+emptyPlugin
+emptyTheme
 enhancePostContent edition redaction
 entryPhotoExifWidget photo metadonnee widget
 eventHandler edition geolocalisation widget
@@ -56,6 +58,7 @@ postWidgetText redaction widget
 Proofreading redaction
 rateIt interaction widget
 ReadingTracking interaction notification
+Remplacer administration ia redaction
 RestrictedReading interaction
 saba navigation widget
 shortArchives navigation widget
