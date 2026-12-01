@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.1",
         "next": "2.41-dev",
-        "commit": "76b88666a",
+        "commit": "3bd88c533",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -5225,10 +5225,10 @@
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportDc1::importPost",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\importExport\\ModuleImportDc1::importPost",
-            "since": "2.37",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($rs, $db) → (Record $rs, ConnectionInterface $db)"
+            "note": "Parameters changed, check calls and overrides: (Record $rs, ConnectionInterface $db) → (MetaRecord $rs, ConnectionInterface $db)"
         },
         {
             "id": "method:Dotclear\\Plugin\\importExport\\ModuleImportDc1::importPosts",
