@@ -50,6 +50,20 @@ The `CLAUDE.md` of a module takes precedence over this file for that module.
   its own PHP session on the public side.
 * Dotclear must stay simple to install: no module may require a change of the web server configuration (Apache, nginx).
 
+### Cryptography and post-quantum security
+
+A future quantum computer could break today's public-key cryptography (RSA, Diffie-Hellman, elliptic curves),
+and data recorded now could be decrypted then. Any work that touches cryptography **asks the question**,
+even when the answer is to change nothing: say it in the pull request, and in `CONCEPTION.md` for a design choice.
+
+* Key exchange and signatures (RSA, ECDSA, Ed25519, JWT `RS256`/`ES256`, signed packages, webhooks or tokens) are not quantum safe:
+  note it, with the post-quantum option when one exists (ML-KEM, ML-DSA, hybrid modes).
+* Symmetric cryptography and hashes (AES with 256-bit keys, HMAC, SHA-256 and above, `password_hash()`) stay safe as they are.
+* Crypto agility: do not hard-code an algorithm when it can be avoided; store the algorithm identifier with signed or encrypted data,
+  so the algorithm can change later without breaking existing data.
+* Lifetime: data that must stay secret for years deserves attention now, a short-lived token much less.
+* TLS and SSH belong to the server, not to the module.
+
 ### Administration
 
 * Admin pages stay consistent with the core admin:
