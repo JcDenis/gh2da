@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.1",
         "next": "2.41-dev",
-        "commit": "3bd88c533",
+        "commit": "7ee211349",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -3759,6 +3759,42 @@
             "note": "Parameters changed, check calls and overrides: (string $cache_dir, private readonly string $self_name) → (string $cache_dir, private readonly string $self_name, private readonly bool $debug_mode = false)"
         },
         {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::addBlock",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::addBlock",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $name, $callback) → (string $name, callable $callback)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::addValue",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::addValue",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $name, $callback) → (string $name, callable $callback)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::blockSection",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::blockSection",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($attr, string $content) → (array|ArrayObject $attr, string $content)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::compileBlockNode",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::compileBlockNode",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $tag, $attr, string $content) → (string $tag, array|ArrayObject $attr, string $content)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Html\\Template\\Template::compileFile",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Html\\Template\\Template::compileFile",
@@ -3766,6 +3802,15 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (string $file) → (string $file, bool $force = false)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::compileValueNode",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::compileValueNode",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $tag, $attr, string $str_attr) → (string $tag, array|ArrayObject $attr, string $str_attr)"
         },
         {
             "id": "method:Dotclear\\Helper\\Html\\Template\\Template::getData",
@@ -3777,6 +3822,42 @@
             "note": "Parameters changed, check calls and overrides: (string $________) → (string $________, bool $globals = true)"
         },
         {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::includeFile",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::includeFile",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($attr) → (array|ArrayObject $attr)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::setUnknownBlockHandler",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::setUnknownBlockHandler",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($callback) → (?callable $callback)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\Template::setUnknownValueHandler",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\Template::setUnknownValueHandler",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($callback) → (?callable $callback)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\TplNode::addChild",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\TplNode::addChild",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($child) → (TplNode $child)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Html\\Template\\TplNode::setChildren",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Html\\Template\\TplNode::setChildren",
@@ -3784,6 +3865,15 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: ($children) → (ArrayObject $children)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\Template\\TplNode::setParent",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\Template\\TplNode::setParent",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parent) → (?TplNode $parent)"
         },
         {
             "id": "method:Dotclear\\Helper\\Html\\Template\\TplNodeBlock::__construct",
