@@ -4,6 +4,7 @@
 # so give a word for each repository (ex: structure on dotclear.org, design on repo.dotclear.watch). Titles are not
 # translated: give words in French. Use - to never submit a module as new. A module not listed here is never submitted
 # as new, except by the input new_modules of dalaunch.yml or daread.yml.
+# DotclearWatch is - since it is in the Dotclear distribution (2.41).
 AboutTheAuthor2 structure design
 activityReport administration securite
 alias contenu edition
@@ -25,7 +26,7 @@ dcLog administration securite
 disclaimer structure design
 Discussion echange
 Documentation structure design
-DotclearWatch referencement
+DotclearWatch -
 emailNotification echange
 emailOptionnel echange
 emptyPlugin -
