@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.1",
         "next": "2.41-dev",
-        "commit": "7ee211349",
+        "commit": "7115e7bc6",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -4199,6 +4199,15 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Helper\\WebAuthn\\Data\\Credential::fromAttestation",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\WebAuthn\\Data\\Credential::fromAttestation",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (AttestationInterface $attestation, string $label = '') → (AttestationInterface $attestation, string $label = '', string $transports = '')"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\AuthInterface::getOption",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\AuthInterface::getOption",
@@ -4859,6 +4868,15 @@
             "replace": "",
             "note": "Deprecated: since 2.39",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Helper\\WebAuthn\\Data\\CredentialInterface::fromAttestation",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Helper\\WebAuthn\\Data\\CredentialInterface::fromAttestation",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (AttestationInterface $attestation, string $label = '') → (AttestationInterface $attestation, string $label = '', string $transports = '')"
         },
         {
             "id": "method:Dotclear\\Interface\\Module\\ModulesInterface::getAnyModules",
