@@ -124,6 +124,11 @@ Workflow `.github/workflows/dotclear-settings.yml` applies same settings to all 
 publishes community health files of `templates/community/` (issue and pull request templates, contributing, security)
 to the owner `.github` repository. Both need secret USER_TOKEN.
 
+Telegram messages are sent by the action `.github/actions/telegram` (usable from any repository): it tries several times
+and never fails the workflow. A message not sent leaves a warning on its run, and the workflow
+`.github/workflows/telegram-watch.yml` (twice a day) looks for these warnings in all repositories of the owner
+(secret USER_TOKEN) and opens an issue in this one with the messages. Close it once read.
+
 Dependabot keeps actions of these workflows up to date. Workflow `.github/workflows/dependabot-automerge.yml`
 merges Dependabot patch and minor updates once the other checks of the pull request succeeded,
 major updates are kept open and listed in the weekly digest. Other repositories use it with the caller

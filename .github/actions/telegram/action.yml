@@ -1,0 +1,44 @@
+# Send a Telegram message, without ever failing the workflow.
+#
+# Sending is tried several times. If it does not work, the step stays green and leaves a warning titled "Telegram"
+# with the message: the workflow telegram-watch.yml of gh2da finds it and opens an issue.
+#
+# Usage in any repository:
+#   - uses: JcDenis/gh2da/.github/actions/telegram@master
+#     with:
+#       to: ${{ secrets.TELEGRAM_ID }}
+#       token: ${{ secrets.TELEGRAM_TOKEN }}
+#       message: Hello
+name: Send Telegram message
+description: Send a Telegram message, retry on error, never fail the workflow
+inputs:
+  to:
+    description: Chat ID
+    required: true
+  token:
+    description: Bot token
+    required: true
+  message:
+    description: Message
+    required: true
+  format:
+    description: markdown, html or empty for plain text
+    default: markdown
+  disable_web_page_preview:
+    description: Do not show links previews
+    default: 'false'
+  api:
+    description: API URL (for tests)
+    default: https://api.telegram.org
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TELEGRAM_ID: ${{ inputs.to }}
+        TELEGRAM_TOKEN: ${{ inputs.token }}
+        TELEGRAM_FORMAT: ${{ inputs.format }}
+        TELEGRAM_NO_PREVIEW: ${{ inputs.disable_web_page_preview }}
+        TELEGRAM_API: ${{ inputs.api }}
+        TELEGRAM_MESSAGE: ${{ inputs.message }}
+      run: bash "$GITHUB_ACTION_PATH/send.sh"

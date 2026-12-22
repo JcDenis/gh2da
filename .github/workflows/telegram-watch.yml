@@ -1,0 +1,131 @@
+# Find Telegram messages that could not be sent
+#
+# Telegram messages never fail a workflow (see .github/actions/telegram): a message not sent leaves a warning titled
+# "Telegram" on its job. This workflow searches these warnings in the recent runs of all repositories of the owner,
+# then opens an issue here, assigned to the owner (so GitHub tells him by e-mail), or adds a comment to the open one.
+# Private repositories are not named, as this one is public.
+# Close the issue once read: the next message not sent opens a new one.
+#
+# Test: Run workflow > check "Simulate a message not sent".
+#
+# Requires secret USER_TOKEN (read actions of all repositories).
+
+name: Telegram watch
+
+on:
+  schedule:
+    # Before the morning (Europe/Paris) and in the afternoon
+    - cron: '17 4 * * *'
+    - cron: '17 15 * * *'
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: 'Simulate a message not sent'
+        type: boolean
+        default: false
+
+concurrency:
+  group: telegram-watch
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    if: ${{ inputs.simulate == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: JcDenis/gh2da/.github/actions/telegram@master
+        with:
+          to: '0'
+          token: test
+          # Nothing answers there
+          api: http://127.0.0.1:9
+          message: |
+            🧪 *Test* : ceci simule un message non envoyé
+            100 % normal
+
+  watch:
+    needs: simulate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Search messages not sent
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.USER_TOKEN }}
+          ISSUE_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          TITLE: 'Telegram : messages non envoyés'
+        run: |
+          # More than the time between two runs: scheduled runs can be late. Messages already reported are skipped.
+          since=$(date -u -d '36 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          if ! repos=$(gh api --paginate "user/repos?affiliation=owner&per_page=100" --jq ".[] | select(.archived == false and .owner.login == \"$OWNER\") | \"\(.full_name) \(.private)\""); then
+            echo "::error::Can not list repositories, check secret USER_TOKEN"
+            exit 1
+          fi
+
+          known=$(GH_TOKEN=$ISSUE_TOKEN gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&since=$(date -u -d '4 days ago' +%Y-%m-%dT%H:%M:%SZ)&per_page=100" \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" | while read -r n; do
+              GH_TOKEN=$ISSUE_TOKEN gh api "repos/$GITHUB_REPOSITORY/issues/$n" --jq .body
+              GH_TOKEN=$ISSUE_TOKEN gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body'
+            done)
+
+          count=0; checked=0; unread=0
+          : > found.md
+          while read -r repo private; do
+            [ -n "$repo" ] || continue
+            if ! runs=$(gh api --paginate "repos/$repo/actions/runs?created=%3E%3D$since&per_page=100" --jq '.workflow_runs[].id' 2> /dev/null); then
+              unread=$((unread + 1))
+              continue
+            fi
+            for run in $runs; do
+              checked=$((checked + 1))
+              while IFS=$'\t' read -r job url name; do
+                [ -n "$job" ] || continue
+                # One JSON string by message
+                gh api "repos/$repo/check-runs/$job/annotations?per_page=100" --jq '.[] | select(.title == "Telegram") | .message | @json' 2> /dev/null > messages.txt || continue
+                [ -s messages.txt ] || continue
+                if grep -qF "$job" <<< "$known"; then continue; fi
+                while IFS= read -r message; do
+                  count=$((count + 1))
+                  {
+                    if [ "$private" = "true" ]; then
+                      # This repository is public: tell nothing about private ones
+                      echo "### Un dépôt privé (job $job)"
+                      echo
+                      echo "Le détail est dans l'onglet Actions de vos dépôts privés."
+                    else
+                      echo "### [${repo#*/}, $name]($url) (job $job)"
+                      echo
+                      # Indented text is shown as is, nothing in it is interpreted
+                      jq -r . <<< "$message" | sed 's/^/    /'
+                    fi
+                    echo
+                  } >> found.md
+                done < messages.txt
+              done < <(gh api --paginate "repos/$repo/actions/runs/$run/jobs?per_page=100" --jq '.jobs[] | select(.status == "completed" and .conclusion != "skipped") | [.id, .html_url, .name] | @tsv' 2> /dev/null)
+            done
+          done <<< "$repos"
+
+          echo "Runs checked: $checked, messages not sent: $count" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$unread" = 0 ] || echo "Repositories not readable with USER_TOKEN: $unread" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$count" -gt 0 ] || exit 0
+
+          # Limit of an issue is 65536 characters
+          head -c 60000 found.md | iconv -c -f UTF-8 -t UTF-8 > body.md
+          issue=$(GH_TOKEN=$ISSUE_TOKEN gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "[.[] | select(.title == \"$TITLE\") | .number][0] // empty")
+          if [ -n "$issue" ]; then
+            GH_TOKEN=$ISSUE_TOKEN gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments" -F body=@body.md --jq .html_url | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "Ces messages Telegram n'ont pas pu être envoyés, malgré plusieurs essais. Les workflows eux-mêmes ne sont pas en échec pour autant."
+              echo "Fermez ce ticket une fois lu : un nouveau sera ouvert au prochain message non envoyé."
+              echo
+              cat body.md
+            } > issue.md
+            GH_TOKEN=$ISSUE_TOKEN gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -F body=@issue.md -f "assignees[]=$OWNER" --jq .html_url | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
