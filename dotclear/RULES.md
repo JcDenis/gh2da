@@ -134,6 +134,9 @@ How it reads the code:
 * `vendor/`, `node_modules/`, `docs/`, `tests/` and hidden directories are skipped.
 * A class and one of its members on the same line give one finding: the member when it has a replacement, else the class.
 * A call by method name alone is ignored on `$this` and when the module declares a method with that name.
+* A method of the module that overrides a core method whose parameters changed is compared with the new parameters (read in the `note`,
+  keep its form `(old) → (new)` in a manual correction): nothing is reported when the declaration is already compatible
+  (ex: `mixed $x = false` for `bool|int $x = false`). In doubt (renamed parameter, other default value, `self`, intersection type), it is reported.
 * Class names in strings count only when qualified (`'Dotclear\Core\…'`): a short one is often a plain word (`'form'`).
 * Limits: a method called on a variable whose class is unknown is only found by its name (`unique`);
   the parents of core classes are not known (a rule on a core grandparent of a module class is missed).

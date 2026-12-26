@@ -140,6 +140,42 @@
             "replace": "App::frontend()->context()",
             "note": "Test rule",
             "pattern": "\\$GLOBALS\\['_ctx'\\]"
+        },
+        {
+            "id": "method:Dotclear\\Test\\Schema::added",
+            "type": "method",
+            "symbol": "Dotclear\\Test\\Schema::added",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $a) → (string $a, ?array $b = ['x' => [1, 2]])"
+        },
+        {
+            "id": "method:Dotclear\\Test\\Schema::renamed",
+            "type": "method",
+            "symbol": "Dotclear\\Test\\Schema::renamed",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $old) → (string $new)"
+        },
+        {
+            "id": "method:Dotclear\\Test\\Schema::required",
+            "type": "method",
+            "symbol": "Dotclear\\Test\\Schema::required",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "More required parameters: (string $a, int $b)"
+        },
+        {
+            "id": "method:Dotclear\\Test\\Schema::typed",
+            "type": "method",
+            "symbol": "Dotclear\\Test\\Schema::typed",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (MetaRecord $rs, $absolute = false) → (MetaRecord $rs, bool|int $absolute = false)"
         }
     ]
 }

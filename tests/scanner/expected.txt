@@ -17,5 +17,11 @@ src/Other.php:11 alert probable call method:Dotclear\Test\Old::veryOldMethod
 src/Other.php:12 alert probable call method:Dotclear\Test\Old::veryOldMethod
 src/Other.php:13 alert sure call function:Dotclear\Helper\oldFunction
 src/Other.php:14 alert sure call function:Dotclear\Helper\oldFunction
+src/Signature.php:44 notice sure override method:Dotclear\Test\Schema::typed
+src/Signature.php:49 notice sure override method:Dotclear\Test\Schema::added
+src/Signature.php:53 alert sure override method:Dotclear\Test\Schema::required
+src/Signature.php:57 notice sure override method:Dotclear\Test\Schema::renamed
+src/Signature.php:64 notice sure override method:Dotclear\Test\Schema::typed
+src/Signature.php:69 notice sure override method:Dotclear\Test\Schema::added
 php 8.1.0: alert
 php 8.4.0: ok
