@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.2",
         "next": "2.41-dev",
-        "commit": "f730d6dac",
+        "commit": "94998ffa5",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -35,6 +35,15 @@
             "level": "notice",
             "replace": "adminCommentsSortbyComboV2",
             "note": "Deprecated: 2.40, use adminCommentsSortbyComboV2"
+        },
+        {
+            "id": "behavior:adminDashboardFavsIconV2",
+            "type": "behavior",
+            "symbol": "adminDashboardFavsIconV2",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Deprecated"
         },
         {
             "id": "behavior:adminFiltersListsV2",
@@ -663,7 +672,7 @@
             "id": "const:Dotclear\\Interface\\Module\\ModulesInterface::MODULE_FILE_INIT",
             "type": "const",
             "symbol": "Dotclear\\Interface\\Module\\ModulesInterface::MODULE_FILE_INIT",
-            "since": "2.41",
+            "since": "2.40",
             "level": "notice",
             "replace": "My and a namespaced class to declare module for constants",
             "note": "Deprecated: since 2.28, use My and a namespaced class to declare module for constants instead"
@@ -7123,6 +7132,141 @@
             "note": "Property no longer public"
         },
         {
+            "id": "property:Dotclear\\Core\\Backend\\ModulesList::$distributed_modules",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Backend\\ModulesList::$distributed_modules",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$creadt",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$creadt",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$desc",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$desc",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$host",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$host",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$id",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$id",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$name",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$name",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$prefix",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$prefix",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$public_path",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$public_path",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$settings",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$settings",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$status",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$status",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$themes_path",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$themes_path",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$uid",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$uid",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$upddt",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$upddt",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$url",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$url",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Blog::$without_password",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Blog::$without_password",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
             "id": "property:Dotclear\\Core\\Frontend\\Ctx::$stack",
             "type": "property",
             "symbol": "Dotclear\\Core\\Frontend\\Ctx::$stack",
@@ -7151,6 +7295,51 @@
             "note": "Property removed"
         },
         {
+            "id": "property:Dotclear\\Core\\Media::$thumb_sizes",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Media::$thumb_sizes",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Media::$thumb_tp",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Media::$thumb_tp",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Media::$thumb_tp_alpha",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Media::$thumb_tp_alpha",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Media::$thumb_tp_avif",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Media::$thumb_tp_avif",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Core\\Media::$thumb_tp_webp",
+            "type": "property",
+            "symbol": "Dotclear\\Core\\Media::$thumb_tp_webp",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
             "id": "property:Dotclear\\Helper\\File\\Image\\ImageTools::$memory_limit",
             "type": "property",
             "symbol": "Dotclear\\Helper\\File\\Image\\ImageTools::$memory_limit",
@@ -7173,6 +7362,24 @@
             "type": "property",
             "symbol": "Dotclear\\Helper\\File\\Manager::$dir",
             "since": "2.35",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Helper\\File\\Manager::$root",
+            "type": "property",
+            "symbol": "Dotclear\\Helper\\File\\Manager::$root",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "Property no longer public"
+        },
+        {
+            "id": "property:Dotclear\\Helper\\File\\Manager::$root_url",
+            "type": "property",
+            "symbol": "Dotclear\\Helper\\File\\Manager::$root_url",
+            "since": "2.41",
             "level": "alert",
             "replace": "",
             "note": "Property no longer public"
