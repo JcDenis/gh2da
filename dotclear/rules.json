@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.2",
         "next": "2.41-dev",
-        "commit": "b790eb001",
+        "commit": "f730d6dac",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -818,6 +818,16 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: ($fn, ...$args) → (callable $fn, ...$args)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Backend\\Auth\\OAuth2Store::setConsumer",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Auth\\OAuth2Store::setConsumer",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "More required parameters: (string $provider, string $key = '', #[\\SensitiveParameter)",
+            "unique": false
         },
         {
             "id": "method:Dotclear\\Core\\Backend\\Combos::getBlogStatusesCombo",
@@ -1675,6 +1685,16 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Core\\Database::newCon",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Database::newCon",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "More required parameters: (string $driver, string $host, string $database, string $user = '', #[\\SensitiveParameter)",
+            "unique": false
+        },
+        {
             "id": "method:Dotclear\\Core\\Error::__construct",
             "type": "method",
             "symbol": "Dotclear\\Core\\Error::__construct",
@@ -2055,6 +2075,15 @@
             "note": "Parameters changed, check calls and overrides: (protected AuthInterface $auth) → (protected Core $core)"
         },
         {
+            "id": "method:Dotclear\\Core\\Nonce::checkNonce",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Nonce::checkNonce",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $secret) → (#[\\SensitiveParameter)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Notice::__construct",
             "type": "method",
             "symbol": "Dotclear\\Core\\Notice::__construct",
@@ -2291,6 +2320,16 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (protected ConnectionInterface $con) → (protected Core $core)"
+        },
+        {
+            "id": "method:Dotclear\\Database\\AbstractHandler::__construct",
+            "type": "method",
+            "symbol": "Dotclear\\Database\\AbstractHandler::__construct",
+            "since": "2.41",
+            "level": "alert",
+            "replace": "",
+            "note": "More required parameters: (string $host, string $database, string $user = '', #[\\SensitiveParameter)",
+            "unique": false
         },
         {
             "id": "method:Dotclear\\Database\\AbstractHandler::concat",
@@ -3092,6 +3131,24 @@
             "note": "Parameters changed, check calls and overrides: (string $service, string|callable $callback) → (string $service, string|callable $callback, bool $from_factory = true)"
         },
         {
+            "id": "method:Dotclear\\Helper\\Crypt::hmac",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Crypt::hmac",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $key, string $data, string $hashfunc = 'sha1') → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Crypt::hmacLegacy",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Crypt::hmacLegacy",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $key, string $data, string $hashfunc = 'sha1') → (#[\\SensitiveParameter)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Date::addTimeZone",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Date::addTimeZone",
@@ -3705,6 +3762,15 @@
             "note": "Parameters changed, check calls and overrides: ($id = null, ?string $value = null) → (string|array|null $id = null, ?string $value = null)"
         },
         {
+            "id": "method:Dotclear\\Helper\\Html\\HtmlFilter::cdata",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\HtmlFilter::cdata",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parser, string $cdata) → (XMLParser $parser, string $cdata)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Html\\HtmlFilter::removeAttributes",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Html\\HtmlFilter::removeAttributes",
@@ -3748,6 +3814,24 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (...$args) → (string ...$args)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\HtmlFilter::tag_close",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\HtmlFilter::tag_close",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parser, string $tag) → (XMLParser $parser, string $tag)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Html\\HtmlFilter::tag_open",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Html\\HtmlFilter::tag_open",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parser, string $tag, array $attrs) → (XMLParser $parser, string $tag, array $attrs)"
         },
         {
             "id": "method:Dotclear\\Helper\\Html\\Template\\Template::__construct",
@@ -4015,6 +4099,15 @@
             "note": "Parameters changed, check calls and overrides: ($content) → (string $content)"
         },
         {
+            "id": "method:Dotclear\\Helper\\Network\\HttpClient::setAuthorization",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Network\\HttpClient::setAuthorization",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (?string $username, ?string $password) → (?string $username, #[\\SensitiveParameter)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Network\\Mail\\Mail::sendMail",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Network\\Mail\\Mail::sendMail",
@@ -4096,6 +4189,33 @@
             "note": "Parameters changed, check calls and overrides: (string $method, $callback, array $args, string $help = '') → (string $method, callable $callback, array $args, string $help = '')"
         },
         {
+            "id": "method:Dotclear\\Helper\\Network\\XmlRpc\\Message::cdata",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Network\\XmlRpc\\Message::cdata",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parser, string $cdata) → (XMLParser $parser, string $cdata)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Network\\XmlRpc\\Message::tag_close",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Network\\XmlRpc\\Message::tag_close",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parser, string $tag) → (XMLParser $parser, string $tag)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\Network\\XmlRpc\\Message::tag_open",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Network\\XmlRpc\\Message::tag_open",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($parser, string $tag, array $attr) → (XMLParser $parser, string $tag, array $attr)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Network\\XmlRpc\\Request::__construct",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Network\\XmlRpc\\Request::__construct",
@@ -4132,6 +4252,105 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (curlHandle $handler, string $header) → (CurlHandle $handler, string $header)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getRefreshTokenHeaders",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getRefreshTokenHeaders",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getRefreshTokenParameters",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getRefreshTokenParameters",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getRequestHeaders",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getRequestHeaders",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Methods $method, string $endpoint, array $query, Token $token) → (Methods $method, string $endpoint, array $query, #[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getRequestParameters",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getRequestParameters",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Methods $method, string $endpoint, array $query, Token $token) → (Methods $method, string $endpoint, array $query, #[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getRevokeTokenHeaders",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getRevokeTokenHeaders",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getRevokeTokenParameters",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getRevokeTokenParameters",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getUser",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getUser",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::getUserUID",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::getUserUID",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::request",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::request",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Methods $method, string $endpoint, array $query, Token $token, bool $json = true) → (Methods $method, string $endpoint, array $query, #[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::requestRefreshToken",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::requestRefreshToken",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
+        },
+        {
+            "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Provider::requestRevokeToken",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\OAuth2\\Client\\Provider::requestRevokeToken",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (Token $token) → (#[\\SensitiveParameter)"
         },
         {
             "id": "method:Dotclear\\Helper\\OAuth2\\Client\\Services::__construct",
