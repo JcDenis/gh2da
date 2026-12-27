@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.2",
         "next": "2.41-dev",
-        "commit": "94998ffa5",
+        "commit": "7cfd28408",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -2416,10 +2416,10 @@
             "id": "method:Dotclear\\Database\\Cursor::__construct",
             "type": "method",
             "symbol": "Dotclear\\Database\\Cursor::__construct",
-            "since": "2.39",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: (AbstractHandler $con, string $table) → (ConnectionInterface $con, string $table)"
+            "note": "Parameters changed, check calls and overrides: (ConnectionInterface $con, string $table) → (private readonly ConnectionInterface $con, private string $table)"
         },
         {
             "id": "method:Dotclear\\Database\\Cursor::__get",
@@ -2440,6 +2440,15 @@
             "replace": "setStrField()/setIntField()/setBoolField()/setFloatField()/setField()",
             "note": "Deprecated: since 2.40 use setStrField()/setIntField()/setBoolField()/setFloatField()/setField() instead",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Database\\Cursor::setField",
+            "type": "method",
+            "symbol": "Dotclear\\Database\\Cursor::setField",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $name, $value) → (string $name, mixed $value)"
         },
         {
             "id": "method:Dotclear\\Database\\MetaRecord::__call",
@@ -4234,6 +4243,15 @@
             "note": "Parameters changed, check calls and overrides: (public string $method, public array $args) → (protected string $method, protected array $args)"
         },
         {
+            "id": "method:Dotclear\\Helper\\Network\\XmlRpc\\Value::__construct",
+            "type": "method",
+            "symbol": "Dotclear\\Helper\\Network\\XmlRpc\\Value::__construct",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (protected $data, protected string|false $type = false) → (protected mixed $data, protected string|false $type = false)"
+        },
+        {
             "id": "method:Dotclear\\Helper\\Network\\XmlRpc\\XmlRpcException::__construct",
             "type": "method",
             "symbol": "Dotclear\\Helper\\Network\\XmlRpc\\XmlRpcException::__construct",
@@ -5368,6 +5386,15 @@
             "note": "Parameters changed, check calls and overrides: (string $url, ?string $cache_dir = null, ?bool $force = false, bool $use_host_cache = true) → (string $url, ?string $cache_dir = null, ?bool $force = false, bool $use_host_cache = true, bool $use_cache_only = true)"
         },
         {
+            "id": "method:Dotclear\\Plugin\\akismet\\AntispamFilterAkismet::gui",
+            "type": "method",
+            "symbol": "Dotclear\\Plugin\\akismet\\AntispamFilterAkismet::gui",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($url) → (string $url)"
+        },
+        {
             "id": "method:Dotclear\\Plugin\\antispam\\FrontendUrl::hamFeed",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\antispam\\FrontendUrl::hamFeed",
@@ -5458,6 +5485,15 @@
             "note": "Parameters changed, check calls and overrides: (string $id, string $title, string $href, string $desc = '', string $lang = '', string $xfn = '') → (string $id, string $title, string $href, string $desc = '', string $lang = '', string $xfn = '', int $status = Link::ONLINE)"
         },
         {
+            "id": "method:Dotclear\\Plugin\\blogroll\\UtilsImport::parseXBEL",
+            "type": "method",
+            "symbol": "Dotclear\\Plugin\\blogroll\\UtilsImport::parseXBEL",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($data) → (string $data)"
+        },
+        {
             "id": "method:Dotclear\\Plugin\\buildtools\\l10nFaker::fake_l10n",
             "type": "method",
             "symbol": "Dotclear\\Plugin\\buildtools\\l10nFaker::fake_l10n",
@@ -5511,6 +5547,24 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (string $n, mixed $v) → (string $n, string $v)"
+        },
+        {
+            "id": "method:Dotclear\\Plugin\\importExport\\FlatBackupItem::drop",
+            "type": "method",
+            "symbol": "Dotclear\\Plugin\\importExport\\FlatBackupItem::drop",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (...$args) → (string ...$args)"
+        },
+        {
+            "id": "method:Dotclear\\Plugin\\importExport\\FlatExport::__construct",
+            "type": "method",
+            "symbol": "Dotclear\\Plugin\\importExport\\FlatExport::__construct",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (ConnectionInterface $con, string $out = 'php://output', ?string $prefix = null) → (private ConnectionInterface $con, string $out = 'php://output', ?string $prefix = null)"
         },
         {
             "id": "method:Dotclear\\Plugin\\importExport\\FlatImportV2::__construct",
