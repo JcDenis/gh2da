@@ -367,6 +367,18 @@ function dcrParseFile(string $path, string $rel, array &$classes, array &$functi
                 for (; $k < $count; $k++) {
                     $tk = $tokens[$k];
                     $s  = is_array($tk) ? $tk[1] : $tk;
+                    if (is_array($tk) && $tk[0] === T_ATTRIBUTE) {
+                        // Attributes (as #[\SensitiveParameter]) are not part of the signature
+                        for ($attr = 1, $k++; $k < $count; $k++) {
+                            if ($tokens[$k] === '[' || (is_array($tokens[$k]) && $tokens[$k][0] === T_ATTRIBUTE)) {
+                                $attr++;
+                            } elseif ($tokens[$k] === ']' && --$attr === 0) {
+                                break;
+                            }
+                        }
+
+                        continue;
+                    }
                     if ($tk === '(' || $tk === '[' || $tk === '{') {
                         $level++;
                         if ($level === 1 && $tk === '(') {
