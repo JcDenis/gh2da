@@ -3,7 +3,7 @@
         "from": "2.32.1",
         "stable": "2.40.2",
         "next": "2.41-dev",
-        "commit": "d327abc54",
+        "commit": "088b767b3",
         "php_min": "8.2",
         "steps": [
             "2.32.1 → 2.33.1",
@@ -829,6 +829,24 @@
             "note": "Parameters changed, check calls and overrides: ($fn, ...$args) → (callable $fn, ...$args)"
         },
         {
+            "id": "method:Dotclear\\Core\\Backend\\Action\\Actions::addAction",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Action\\Actions::addAction",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (array $actions, $callback) → (array $actions, callable $callback)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Backend\\Action\\Actions::setupRedir",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Action\\Actions::setupRedir",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($from) → (ArrayObject $from)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Backend\\Combos::getBlogStatusesCombo",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\Combos::getBlogStatusesCombo",
@@ -954,6 +972,24 @@
             "unique": true
         },
         {
+            "id": "method:Dotclear\\Core\\Backend\\Filter\\Filters::add",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Filter\\Filters::add",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($filter = null, $value = null) → (Filter|array|string|null $filter = null, mixed $value = null)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Backend\\Filter\\Filters::display",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Filter\\Filters::display",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($adminurl, string $extra = '') → (array|string $adminurl, string $extra = '')"
+        },
+        {
             "id": "method:Dotclear\\Core\\Backend\\Filter\\Filters::userOptions",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\Filter\\Filters::userOptions",
@@ -1058,10 +1094,10 @@
             "id": "method:Dotclear\\Core\\Backend\\Listing\\ListingMedia::display",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\Listing\\ListingMedia::display",
-            "since": "2.37",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: (FilterMedia $filters, string $enclose_block = '', $query = false, string $page_adminurl = 'admin.media') → (MediaPage $filters, string $enclose_block = '', $query = false, string $page_adminurl = 'admin.media')"
+            "note": "Parameters changed, check calls and overrides: (MediaPage $filters, string $enclose_block = '', $query = false, string $page_adminurl = 'admin.media') → (MediaPage $filters, string $enclose_block = '', bool $query = false, string $page_adminurl = 'admin.media')"
         },
         {
             "id": "method:Dotclear\\Core\\Backend\\Listing\\ListingMedia::mediaLine",
@@ -1178,10 +1214,10 @@
             "id": "method:Dotclear\\Core\\Backend\\ModulesList::getURL",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\ModulesList::getURL",
-            "since": "2.34",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($queries = '', bool $with_tab = true, ?string $force_tab = null) → ($queries = '', bool $with_tab = true, ?string $force_tab = null, bool $parametric = true)"
+            "note": "Parameters changed, check calls and overrides: ($queries = '', bool $with_tab = true, ?string $force_tab = null, bool $parametric = true) → (string|array $queries = '', bool $with_tab = true, ?string $force_tab = null, bool $parametric = true)"
         },
         {
             "id": "method:Dotclear\\Core\\Backend\\ModulesList::isDistributedModule",
@@ -1331,6 +1367,15 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Core\\Backend\\Page::helpBlock",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Page::helpBlock",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (...$params) → (mixed ...$params)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Backend\\Page::jsColorPicker",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\Page::jsColorPicker",
@@ -1341,6 +1386,15 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Core\\Backend\\Page::jsConfirmClose",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Page::jsConfirmClose",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (...$args) → (mixed ...$args)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Backend\\Page::jsDatePicker",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\Page::jsDatePicker",
@@ -1349,6 +1403,15 @@
             "replace": "",
             "note": "Deprecated: since 2.21, permanetly removed",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Core\\Backend\\Page::jsJson",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Page::jsJson",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $id, $vars) → (string $id, mixed $vars)"
         },
         {
             "id": "method:Dotclear\\Core\\Backend\\Page::jsLoad",
@@ -1378,6 +1441,24 @@
             "replace": "My::jsLoad() intead",
             "note": "Deprecated: since 2.27, use My::jsLoad() intead",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Core\\Backend\\Page::jsPageTabs",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Page::jsPageTabs",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($default = null) → (?string $default = null)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Backend\\Page::jsRunCodeMirror",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\Page::jsRunCodeMirror",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name, ?string $id = null, $mode = null, string $theme = '') → (string|array $name, ?string $id = null, string $mode = '', string $theme = '')"
         },
         {
             "id": "method:Dotclear\\Core\\Backend\\Page::jsToolBar",
@@ -1451,10 +1532,10 @@
             "id": "method:Dotclear\\Core\\Backend\\Page::setXFrameOptions",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\Page::setXFrameOptions",
-            "since": "2.33",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($headers, $origin = null) → (array|ArrayObject $headers, $origin = null)"
+            "note": "Parameters changed, check calls and overrides: (array|ArrayObject $headers, $origin = null) → (array|ArrayObject $headers, ?string $origin = null)"
         },
         {
             "id": "method:Dotclear\\Core\\Backend\\Page::success",
@@ -1487,6 +1568,15 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Core\\Backend\\ThemeConfig::prop",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\ThemeConfig::prop",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (array &$css, string $selector, string $prop, $value) → (array &$css, string $selector, string $prop, mixed $value)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Backend\\ThemesList::__construct",
             "type": "method",
             "symbol": "Dotclear\\Core\\Backend\\ThemesList::__construct",
@@ -1506,6 +1596,15 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Core\\Backend\\UserPref::getUserColumns",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Backend\\UserPref::getUserColumns",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (?string $type = null, $columns = null) → (?string $type = null, null|array|ArrayObject $columns = null)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Behavior::addBehavior",
             "type": "method",
             "symbol": "Dotclear\\Core\\Behavior::addBehavior",
@@ -1513,6 +1612,15 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (string $behavior, $func) → (string $behavior, callable $func)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Behavior::callBehavior",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Behavior::callBehavior",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $behavior, ...$args) → (string $behavior, mixed ...$args)"
         },
         {
             "id": "method:Dotclear\\Core\\Blog::__construct",
@@ -1534,6 +1642,123 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Core\\Blog::changePostsCategory",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::changePostsCategory",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($old_cat_id, $new_cat_id) → (int $old_cat_id, int $new_cat_id)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::cleanIds",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::cleanIds",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::delComment",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::delComment",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id) → (int $id)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::delComments",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::delComments",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::delPost",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::delPost",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id) → (int $id)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::delPosts",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::delPosts",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::firstPublicationEntries",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::firstPublicationEntries",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::getCategories",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::getCategories",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = []) → (array|ArrayObject $params = [])"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::getComments",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::getComments",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null) → (array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::getDates",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::getDates",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = []) → (array|ArrayObject $params = [])"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::getLangs",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::getLangs",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = []) → (array|ArrayObject $params = [])"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::getPostURL",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::getPostURL",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($url, $post_dt, $post_title, $post_id) → (string $url, string $post_dt, string $post_title, int $post_id)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::getPosts",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::getPosts",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null) → (array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Blog::setAuth",
             "type": "method",
             "symbol": "Dotclear\\Core\\Blog::setAuth",
@@ -1544,31 +1769,121 @@
             "unique": true
         },
         {
+            "id": "method:Dotclear\\Core\\Blog::setPostContent",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::setPostContent",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($post_id, $format, $lang, &$excerpt, &$excerpt_xhtml, &$content, &$content_xhtml) → (int $post_id, string $format, string $lang, string &$excerpt, string &$excerpt_xhtml, string &$content, string &$content_xhtml)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Blog::triggerComments",
             "type": "method",
             "symbol": "Dotclear\\Core\\Blog::triggerComments",
-            "since": "2.39",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($ids, bool $del = false, $affected_posts = null) → ($ids, bool $del = false, array $affected_posts = [])"
+            "note": "Parameters changed, check calls and overrides: ($ids, bool $del = false, array $affected_posts = []) → (mixed $ids, bool $del = false, array $affected_posts = [])"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updComment",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updComment",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, Cursor $cur) → (int $id, Cursor $cur)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updCommentStatus",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updCommentStatus",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, $status) → (int $id, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updCommentsStatus",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updCommentsStatus",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, $status) → (mixed $ids, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updPost",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updPost",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, Cursor $cur) → (int $id, Cursor $cur)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updPostCategory",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updPostCategory",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, $cat_id) → (int $id, int $cat_id)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updPostSelected",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updPostSelected",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, $selected) → (int $id, int|bool $selected)"
         },
         {
             "id": "method:Dotclear\\Core\\Blog::updPostStatus",
             "type": "method",
             "symbol": "Dotclear\\Core\\Blog::updPostStatus",
-            "since": "2.38",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($id, $status) → ($id, int $status)"
+            "note": "Parameters changed, check calls and overrides: ($id, int $status) → (int $id, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updPostsCategory",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updPostsCategory",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, $cat_id) → (mixed $ids, int $cat_id)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updPostsFirstPub",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updPostsFirstPub",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, int $status) → (mixed $ids, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\Blog::updPostsSelected",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Blog::updPostsSelected",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, $selected) → (mixed $ids, int|bool $selected)"
         },
         {
             "id": "method:Dotclear\\Core\\Blog::updPostsStatus",
             "type": "method",
             "symbol": "Dotclear\\Core\\Blog::updPostsStatus",
-            "since": "2.38",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($ids, $status) → ($ids, int $status)"
+            "note": "Parameters changed, check calls and overrides: ($ids, int $status) → (mixed $ids, int $status)"
         },
         {
             "id": "method:Dotclear\\Core\\BlogSettings::__construct",
@@ -1587,6 +1902,69 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (protected ConnectionInterface $con, protected DeprecatedInterface $deprecated, protected ?string $blog_id = null, protected ?string $workspace = null, ?MetaRecord $rs = null) → (protected Core $core, protected ?string $blog_id = null, protected ?string $workspace = null, ?MetaRecord $rs = null)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::__get",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::__get",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::__set",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::__set",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name, $value) → (string $name, mixed $value)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::get",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::get",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::getGlobal",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::getGlobal",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::getLocal",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::getLocal",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::put",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::put",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $name, $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false) → (string $name, mixed $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false)"
+        },
+        {
+            "id": "method:Dotclear\\Core\\BlogWorkspace::set",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\BlogWorkspace::set",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name, $value) → (string $name, mixed $value)"
         },
         {
             "id": "method:Dotclear\\Core\\Blogs::__construct",
@@ -1636,6 +2014,15 @@
             "note": "Parameters changed, check calls and overrides: (protected ConnectionInterface $con, protected string $blog_id = '') → (protected Core $core, protected string $blog_id = '')"
         },
         {
+            "id": "method:Dotclear\\Core\\Categories::addNode",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Categories::addNode",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($data, int $target = 0) → (Cursor|array $data, int $target = 0)"
+        },
+        {
             "id": "method:Dotclear\\Core\\Categories::getChildren",
             "type": "method",
             "symbol": "Dotclear\\Core\\Categories::getChildren",
@@ -1682,6 +2069,15 @@
             "replace": "",
             "note": "Method removed",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Core\\Deprecated::get",
+            "type": "method",
+            "symbol": "Dotclear\\Core\\Deprecated::get",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($limit, bool $count_only = false) → (mixed $limit, bool $count_only = false)"
         },
         {
             "id": "method:Dotclear\\Core\\Error::__construct",
@@ -4355,6 +4751,69 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::changePostsCategory",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::changePostsCategory",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($old_cat_id, $new_cat_id) → (int $old_cat_id, int $new_cat_id)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::cleanIds",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::cleanIds",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::delComment",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::delComment",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id) → (int $id)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::delComments",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::delComments",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::delPost",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::delPost",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id) → (int $id)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::delPosts",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::delPosts",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::firstPublicationEntries",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::firstPublicationEntries",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids) → (mixed $ids)"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getAllCommentStatus",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getAllCommentStatus",
@@ -4375,6 +4834,42 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getCategories",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getCategories",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = []) → (array|ArrayObject $params = [])"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getComments",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getComments",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null) → (array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getDates",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getDates",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = []) → (array|ArrayObject $params = [])"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getLangs",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getLangs",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = []) → (array|ArrayObject $params = [])"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getPostStatus",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getPostStatus",
@@ -4383,6 +4878,24 @@
             "replace": "App::status()->post()->name($status)",
             "note": "Deprecated: since 2.33, use App::status()->post()->name($status) instead",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getPostURL",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getPostURL",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($url, $post_dt, $post_title, $post_id) → (string $url, string $post_dt, string $post_title, int $post_id)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::getPosts",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::getPosts",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null) → (array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null)"
         },
         {
             "id": "method:Dotclear\\Interface\\Core\\BlogInterface::setAuth",
@@ -4395,6 +4908,15 @@
             "unique": true
         },
         {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::setPostContent",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::setPostContent",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($post_id, $format, $lang, &$excerpt, &$excerpt_xhtml, &$content, &$content_xhtml) → (int $post_id, string $format, string $lang, string &$excerpt, string &$excerpt_xhtml, string &$content, string &$content_xhtml)"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\BlogInterface::triggerComments",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\BlogInterface::triggerComments",
@@ -4404,22 +4926,103 @@
             "note": "Parameters changed, check calls and overrides: ($ids, bool $del = false, $affected_posts = null) → ($ids, bool $del = false, array $affected_posts = [])"
         },
         {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updComment",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updComment",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, Cursor $cur) → (int $id, Cursor $cur)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updCommentStatus",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updCommentStatus",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, $status) → (int $id, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updCommentsStatus",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updCommentsStatus",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, $status) → (mixed $ids, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPost",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPost",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, Cursor $cur) → (int $id, Cursor $cur)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostCategory",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostCategory",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, $cat_id) → (int $id, int $cat_id)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostSelected",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostSelected",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($id, $selected) → (int $id, int|bool $selected)"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostStatus",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostStatus",
-            "since": "2.38",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($id, $status) → ($id, int $status)"
+            "note": "Parameters changed, check calls and overrides: ($id, int $status) → (int $id, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostsCategory",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostsCategory",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, $cat_id) → (mixed $ids, int $cat_id)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostsFirstPub",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostsFirstPub",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, int $status) → (mixed $ids, int $status)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostsSelected",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostsSelected",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($ids, $selected) → (mixed $ids, int|bool $selected)"
         },
         {
             "id": "method:Dotclear\\Interface\\Core\\BlogInterface::updPostsStatus",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\BlogInterface::updPostsStatus",
-            "since": "2.38",
+            "since": "2.41",
             "level": "notice",
             "replace": "",
-            "note": "Parameters changed, check calls and overrides: ($ids, $status) → ($ids, int $status)"
+            "note": "Parameters changed, check calls and overrides: ($ids, int $status) → (mixed $ids, int $status)"
         },
         {
             "id": "method:Dotclear\\Interface\\Core\\BlogSettingsInterface::addNamespace",
@@ -4462,6 +5065,24 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::__get",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::__get",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::__set",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::__set",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name, $value) → (string $name, mixed $value)"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::dumpNamespace",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::dumpNamespace",
@@ -4470,6 +5091,51 @@
             "replace": "self::dumpWorkspace()",
             "note": "Deprecated: since 2.28, use self::dumpWorkspace() instead",
             "unique": false
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::get",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::get",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::getGlobal",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::getGlobal",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::getLocal",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::getLocal",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name) → (string $name)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::put",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::put",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: (string $name, $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false) → (string $name, mixed $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\BlogWorkspaceInterface::set",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\BlogWorkspaceInterface::set",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($name, $value) → (string $name, mixed $value)"
         },
         {
             "id": "method:Dotclear\\Interface\\Core\\BlogsInterface::getAllBlogStatus",
@@ -4492,6 +5158,15 @@
             "unique": false
         },
         {
+            "id": "method:Dotclear\\Interface\\Core\\CategoriesInterface::addNode",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\CategoriesInterface::addNode",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($data, int $target = 0) → (Cursor|array $data, int $target = 0)"
+        },
+        {
             "id": "method:Dotclear\\Interface\\Core\\CategoriesInterface::getChildren",
             "type": "method",
             "symbol": "Dotclear\\Interface\\Core\\CategoriesInterface::getChildren",
@@ -4499,6 +5174,15 @@
             "level": "notice",
             "replace": "",
             "note": "Parameters changed, check calls and overrides: (int $start = 0, ?int $id = null, string $sort = 'asc', array $fields = []) → (int $start = 0, ?int $id = null, string $sort = 'asc', array $fields = [], ?int $max_level = 0)"
+        },
+        {
+            "id": "method:Dotclear\\Interface\\Core\\DeprecatedInterface::get",
+            "type": "method",
+            "symbol": "Dotclear\\Interface\\Core\\DeprecatedInterface::get",
+            "since": "2.41",
+            "level": "notice",
+            "replace": "",
+            "note": "Parameters changed, check calls and overrides: ($limit, bool $count_only = false) → (mixed $limit, bool $count_only = false)"
         },
         {
             "id": "method:Dotclear\\Interface\\Core\\ErrorInterface::toHTML",
